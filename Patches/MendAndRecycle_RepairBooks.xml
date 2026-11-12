@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!-- "repair books" bill on Mend & Recycle's mending table: its mend job works on anything with hit points.
+       Turned off by the "repairBooks" setting in Source/RepairBooks.cs -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>MendAndRecycle</li>
+    </mods>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs</xpath>
+      <value>
+        <RecipeDef>
+          <defName>TKS_RepairBooks</defName>
+          <label>repair books</label>
+          <description>Repair damaged books: glue loose pages, rebind covers and restore what's been worn away.</description>
+          <jobString>Repairing books.</jobString>
+          <workerClass>MendAndRecycle.RecipeWorkerWithJob_Mend</workerClass>
+          <workSkill>Crafting</workSkill>
+          <workAmount>150</workAmount>
+          <effectWorking>Tailor</effectWorking>
+          <soundWorking>Recipe_Tailor</soundWorking>
+          <ingredients>
+            <li>
+              <filter>
+                <categories>
+                  <li>Books</li>
+                </categories>
+              </filter>
+              <count>1</count>
+            </li>
+          </ingredients>
+          <!-- damaged books only, the same 0-99% limit Mend & Recycle sets on its own mend bills -->
+          <fixedIngredientFilter>
+            <categories>
+              <li>Books</li>
+            </categories>
+            <allowedHitPointsPercents>0~0.99</allowedHitPointsPercents>
+          </fixedIngredientFilter>
+          <defaultIngredientFilter>
+            <categories>
+              <li>Books</li>
+            </categories>
+          </defaultIngredientFilter>
+          <skillRequirements>
+            <Crafting>4</Crafting>
+            <Intellectual>6</Intellectual>
+          </skillRequirements>
+          <recipeUsers>
+            <li>TableMending</li>
+          </recipeUsers>
+        </RecipeDef>
+      </value>
+    </match>
+  </Operation>
+</Patch>
