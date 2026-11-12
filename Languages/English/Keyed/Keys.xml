@@ -17,6 +17,8 @@
 	<TKSFixesBridgeWaterToolTip>Water under a concrete bridge still counts for fish, the same as under a vanilla bridge. Applies when the map's water bodies are next rebuilt, on load at the latest.</TKSFixesBridgeWaterToolTip>
 	<TKSFixesRemoveBridge>Roads of the Rim: remove concrete bridges</TKSFixesRemoveBridge>
 	<TKSFixesRemoveBridgeToolTip>The remove foundation order works on concrete bridges.</TKSFixesRemoveBridgeToolTip>
+	<TKSFixesMfiLandingSites>More Faction Interaction: no event bursts at landing sites</TKSFixesMfiLandingSites>
+	<TKSFixesMfiLandingSitesToolTip>More Faction Interaction starts a fresh timer for every friendly faction on each new map, so a few days after a gravship lands they all run out together and the landing site gets a burst of trade caravans and other faction events. While you also have a settlement, its faction events only go to the settlement. With the gravship as your only home they work as usual. Events already on their way still arrive.</TKSFixesMfiLandingSitesToolTip>
 
 	<TKSFixesNoDrunkAnimals>No drunk animals</TKSFixesNoDrunkAnimals>
 	<TKSFixesNoDrunkAnimalsToolTip>Colony animals never pick beer, or any other drug, as food: not when they look for food themselves, and not when a handler brings them food. Colonists, prisoners, guests and wild animals are unchanged.</TKSFixesNoDrunkAnimalsToolTip>
@@ -38,7 +40,7 @@
 	<TKSFixesRestInOwnBed>Rest until healed in own bed</TKSFixesRestInOwnBed>
 	<TKSFixesRestInOwnBedToolTip>Right-clicking a colonist's own bed offers "Rest until healed", the same order medical beds have.</TKSFixesRestInOwnBedToolTip>
 	<TKSFixesRepairBooks>Mend &amp; Recycle: repair books</TKSFixesRepairBooks>
-	<TKSFixesRepairBooksToolTip>Adds a "repair books" bill to the mending table, for colonists with Crafting 4 and Intellectual 6. Needs a restart to take effect.</TKSFixesRepairBooksToolTip>
+	<TKSFixesRepairBooksToolTip>Adds a "repair books" bill to the mending table, for colonists with Crafting 4 and Intellectual 6. Colonists take the books out of bookcases for it. Needs a restart to take effect.</TKSFixesRepairBooksToolTip>
 	<TKSFixesGravshipHomeBeds>Gravship crews keep their home beds</TKSFixesGravshipHomeBeds>
 	<TKSFixesGravshipHomeBedsToolTip>Colonists who leave on a gravship claim their old bed again when they come back to that map, if nobody else has taken it.</TKSFixesGravshipHomeBedsToolTip>
 </LanguageData>

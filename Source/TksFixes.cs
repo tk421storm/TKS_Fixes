@@ -48,6 +48,7 @@ namespace TKS_Fixes
             Checkbox(list, "TKSFixesGiddyUpFollow", ref settings.giddyUpFollowMaster);
             Checkbox(list, "TKSFixesBridgeWater", ref settings.concreteBridgeWater);
             Checkbox(list, "TKSFixesRemoveBridge", ref settings.removeConcreteBridge);
+            Checkbox(list, "TKSFixesMfiLandingSites", ref settings.mfiLandingSites);
             list.GapLine();
 
             list.Label("TKSFixesGameplayHeader".Translate());
@@ -92,6 +93,9 @@ namespace TKS_Fixes
         public bool noDrunkAnimals = true;
         public bool herdsMoveOn = true;
 
+        //More Faction Interaction: no faction events on gravship landing sites while there's a settlement map
+        public bool mfiLandingSites = true;
+
         //Mend & Recycle: "repair books" bill on the mending table (needs a restart to change)
         public bool repairBooks = true;
 
@@ -135,6 +139,7 @@ namespace TKS_Fixes
             Scribe_Values.Look(ref restInOwnBed, "restInOwnBed", true);
             Scribe_Values.Look(ref gravshipHomeBeds, "gravshipHomeBeds", true);
             Scribe_Values.Look(ref repairBooks, "repairBooks", true);
+            Scribe_Values.Look(ref mfiLandingSites, "mfiLandingSites", true);
             base.ExposeData();
         }
     }
