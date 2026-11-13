@@ -42,6 +42,7 @@ namespace TKS_Fixes
             Checkbox(list, "TKSFixesCaravanRest", ref settings.caravanRest);
             Checkbox(list, "TKSFixesReleaseDestroyed", ref settings.releaseDestroyedThing);
             Checkbox(list, "TKSFixesSkullHeadgear", ref settings.dropSkullHeadgear);
+            Checkbox(list, "TKSFixesSiegeShells", ref settings.siegeShells);
             list.GapLine();
 
             list.Label("TKSFixesModsHeader".Translate());
@@ -87,6 +88,7 @@ namespace TKS_Fixes
         public bool caravanRest = true;
         public bool releaseDestroyedThing = true;
         public bool dropSkullHeadgear = true;
+        public bool siegeShells = true;
         public bool giddyUpFollowMaster = true;
         public bool concreteBridgeWater = true;
         public bool removeConcreteBridge = true;
@@ -126,6 +128,7 @@ namespace TKS_Fixes
             Scribe_Values.Look(ref caravanRest, "caravanRest", true);
             Scribe_Values.Look(ref releaseDestroyedThing, "releaseDestroyedThing", true);
             Scribe_Values.Look(ref dropSkullHeadgear, "dropSkullHeadgear", true);
+            Scribe_Values.Look(ref siegeShells, "siegeShells", true);
             Scribe_Values.Look(ref giddyUpFollowMaster, "giddyUpFollowMaster", true);
             Scribe_Values.Look(ref concreteBridgeWater, "concreteBridgeWater", true);
             Scribe_Values.Look(ref removeConcreteBridge, "removeConcreteBridge", true);

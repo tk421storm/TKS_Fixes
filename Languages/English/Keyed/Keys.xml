@@ -10,6 +10,8 @@
 	<TKSFixesReleaseDestroyedToolTip>Releasing a thing that was already destroyed no longer throws an error, as when Mend and Recycle's product merges into a stack.</TKSFixesReleaseDestroyedToolTip>
 	<TKSFixesSkullHeadgear>Skull extraction keeps headgear</TKSFixesSkullHeadgear>
 	<TKSFixesSkullHeadgearToolTip>Extracting a skull drops the hats, helmets and other gear worn only on the head next to the corpse, instead of deleting it.</TKSFixesSkullHeadgearToolTip>
+	<TKSFixesSiegeShells>Sieges: skip broken shells</TKSFixesSiegeShells>
+	<TKSFixesSiegeShellsToolTip>A mod shell that mortars accept but that has no projectile no longer breaks a siege as it sets up its mortars (an error in LordToil.Init, and the siege gets no shells). The siege picks from the other shells, and the log names the broken one once.</TKSFixesSiegeShellsToolTip>
 
 	<TKSFixesGiddyUpFollow>Giddy-Up: mounts follow their master</TKSFixesGiddyUpFollow>
 	<TKSFixesGiddyUpFollowToolTip>A mount with a rider reservation still follows its drafted master when it isn't being ridden.</TKSFixesGiddyUpFollowToolTip>
