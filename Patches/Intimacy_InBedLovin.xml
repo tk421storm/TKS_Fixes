@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!-- Intimacy - Friends n' Lovers removes vanilla's in-bed lovin' job giver (JobGiver_DoLovin) from every think tree, leaving
+       the "chance per hour" lovin' node for pawns lying down with nothing under it. Puts tksFixes' copy back there (it checks
+       the "in-bed lovin'" setting). tksFixes loads after Intimacy, so this runs after Intimacy's removal. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Intimacy - Friends n' Lovers</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThinkTreeDef//li[@Class="ThinkNode_ChancePerHour_Lovin"]/subNodes/li[@Class="ThinkNode_Tagger"]/subNodes</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThinkTreeDef//li[@Class="ThinkNode_ChancePerHour_Lovin"]/subNodes/li[@Class="ThinkNode_Tagger"]/subNodes</xpath>
+        <value>
+          <li Class="TKS_Fixes.JobGiver_DoLovinInBed" />
+        </value>
+      </match>
+    </match>
+  </Operation>
+</Patch>

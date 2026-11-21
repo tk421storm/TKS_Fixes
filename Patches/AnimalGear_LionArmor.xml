@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!-- Animal Gear Basic's cat of prey armor fits lions too: Animal Gear only lets an animal wear an item tagged with its
+       pawn kind's defName, and draws it from <wornGraphicPath>_<kind defName>_east/north/south. Lions (Vanilla Animals
+       Expanded, Alpha Animals) have the same body as the vanilla big cats; their worn textures are copies of the panther's
+       in Textures/Things/Pawn/Animal/Apparel/Body. A tag for an animal that isn't loaded does nothing. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Animal Gear Basic</li>
+    </mods>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Apparel_CatOfPreyArmor"]/apparel/tags</xpath>
+      <value>
+        <li>AEXP_Lion</li>
+        <li>AA_ArcticLion</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

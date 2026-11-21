@@ -21,6 +21,18 @@
 	<TKSFixesRemoveBridgeToolTip>The remove foundation order works on concrete bridges.</TKSFixesRemoveBridgeToolTip>
 	<TKSFixesMfiLandingSites>More Faction Interaction: no event bursts at landing sites</TKSFixesMfiLandingSites>
 	<TKSFixesMfiLandingSitesToolTip>More Faction Interaction starts a fresh timer for every friendly faction on each new map, so a few days after a gravship lands they all run out together and the landing site gets a burst of trade caravans and other faction events. While you also have a settlement, its faction events only go to the settlement. With the gravship as your only home they work as usual. Events already on their way still arrive.</TKSFixesMfiLandingSitesToolTip>
+	<TKSFixesAnimalGearProsthetics>Animal Gear: no animal armor on colonists with prosthetics</TKSFixesAnimalGearProsthetics>
+	<TKSFixesAnimalGearProstheticsToolTip>Prosthetic No Missing Body Parts overrules Animal Gear's check, so a colonist with a bionic arm or leg can put on armor made for animals, and keeps putting it back on. Animal Gear's rules apply again: animal gear only for the animals it's made for, and no colonist apparel on animals. A prosthetic still counts for a missing limb.</TKSFixesAnimalGearProstheticsToolTip>
+	<TKSFixesGuestHaulArea>Hospitality: guests hauling outside their area</TKSFixesGuestHaulArea>
+	<TKSFixesGuestHaulAreaToolTip>A working guest who finds a forbidden item outside their guest area no longer throws an error (for example when filling a nutrient paste hopper). They skip the item, as intended.</TKSFixesGuestHaulAreaToolTip>
+	<TKSFixesPrisonWorkFood>Prisoner Realism: haul food from prison work areas</TKSFixesPrisonWorkFood>
+	<TKSFixesPrisonWorkFoodToolTip>Food in a prison work area counts as the prisoners' when the room is part of the prison (a commons or a cell), so colonists won't haul it ("reserved for prisoners") and crops prisoners harvest there rot on the floor. Colonists haul food out of work areas again. If the work area shares a room with prisoner beds (no real doors between them), only food lying on the painted work area is hauled, and never prepared meals, so meals brought to the prisoners stay put.</TKSFixesPrisonWorkFoodToolTip>
+	<TKSFixesInBedLovin>Intimacy: lovin' in bed</TKSFixesInBedLovin>
+	<TKSFixesInBedLovinToolTip>Intimacy - Friends n' Lovers removes vanilla's lovin' between partners sharing a bed, so couples only have lovin' when they plan it while awake. Puts the vanilla in-bed lovin' back. Changes apply right away; only does anything with Intimacy loaded.</TKSFixesInBedLovinToolTip>
+	<TKSFixesPrisonRiotCooldown>Prisoner Realism: rest between riots</TKSFixesPrisonRiotCooldown>
+	<TKSFixesPrisonRiotCooldownToolTip>Every prisoner rolls for a riot on their own, so with more than a few miserable prisoners riots come one after another, and the riot frequency setting can't space them out. After a riot on a map, no other riot starts there for a while. Riots over something that is killing the prisoners (starving, freezing) still happen. The rest starts over when a game is loaded.</TKSFixesPrisonRiotCooldownToolTip>
+	<TKSFixesPrisonRiotCooldownDays>Days between riots: {0}</TKSFixesPrisonRiotCooldownDays>
+	<TKSFixesPrisonRiotCooldownDaysToolTip>After a riot, how many days before another riot can start on the same map.</TKSFixesPrisonRiotCooldownDaysToolTip>
 
 	<TKSFixesNoDrunkAnimals>No drunk animals</TKSFixesNoDrunkAnimals>
 	<TKSFixesNoDrunkAnimalsToolTip>Colony animals never pick beer, or any other drug, as food: not when they look for food themselves, and not when a handler brings them food. Colonists, prisoners, guests and wild animals are unchanged.</TKSFixesNoDrunkAnimalsToolTip>
@@ -43,6 +55,14 @@
 	<TKSFixesRestInOwnBedToolTip>Right-clicking a colonist's own bed offers "Rest until healed", the same order medical beds have.</TKSFixesRestInOwnBedToolTip>
 	<TKSFixesRepairBooks>Mend &amp; Recycle: repair books</TKSFixesRepairBooks>
 	<TKSFixesRepairBooksToolTip>Adds a "repair books" bill to the mending table, for colonists with Crafting 4 and Intellectual 6. Colonists take the books out of bookcases for it. Needs a restart to take effect.</TKSFixesRepairBooksToolTip>
+	<TKSFixesSpreadOut>Enemies spread out in combat</TKSFixesSpreadOut>
+	<TKSFixesSpreadOutToolTip>Once enemies are close to a fight, they keep to one pawn per cell instead of bunching into stacks between attacks and popping apart when they attack. Before that they can still walk in packs, as in vanilla. From SpreadOut.</TKSFixesSpreadOutToolTip>
+	<TKSFixesPollutionGoodwill>Pollution only angers nearby factions</TKSFixesPollutionGoodwill>
+	<TKSFixesPollutionGoodwillToolTip>Dumping wastepacks by transport pod, wastepacks dissolving away from home, and pollution left on a temporary map only cost goodwill with a faction that has a settlement within range. Factions that thrive on pollution, like waster pirates or insect factions, never mind. With nobody in range there is no goodwill loss and no retaliation. Orbital pollution is unchanged. Needs Biotech.</TKSFixesPollutionGoodwillToolTip>
+	<TKSFixesPollutionRadius>Pollution range: {0} world tiles</TKSFixesPollutionRadius>
+	<TKSFixesPollutionRadiusToolTip>Only factions with a settlement this close to the polluted tile can be angered by it. Vanilla has no limit.</TKSFixesPollutionRadiusToolTip>
 	<TKSFixesGravshipHomeBeds>Gravship crews keep their home beds</TKSFixesGravshipHomeBeds>
 	<TKSFixesGravshipHomeBedsToolTip>Colonists who leave on a gravship claim their old bed again when they come back to that map, if nobody else has taken it.</TKSFixesGravshipHomeBedsToolTip>
+	<TKSFixesTrapKeepRearm>Rebuilt traps keep auto-rearm</TKSFixesTrapKeepRearm>
+	<TKSFixesTrapKeepRearmToolTip>A trap with auto-rearm on is rebuilt after it goes off, but the new trap only gets auto-rearm inside the home area, so elsewhere it's rebuilt just once. The new trap now keeps auto-rearm wherever it is, so it's rebuilt every time.</TKSFixesTrapKeepRearmToolTip>
 </LanguageData>

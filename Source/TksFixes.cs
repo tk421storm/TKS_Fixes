@@ -50,11 +50,30 @@ namespace TKS_Fixes
             Checkbox(list, "TKSFixesBridgeWater", ref settings.concreteBridgeWater);
             Checkbox(list, "TKSFixesRemoveBridge", ref settings.removeConcreteBridge);
             Checkbox(list, "TKSFixesMfiLandingSites", ref settings.mfiLandingSites);
+            Checkbox(list, "TKSFixesAnimalGearProsthetics", ref settings.animalGearProsthetics);
+            Checkbox(list, "TKSFixesGuestHaulArea", ref settings.guestHaulArea);
+            Checkbox(list, "TKSFixesPrisonWorkFood", ref settings.prisonWorkFood);
+            Checkbox(list, "TKSFixesInBedLovin", ref settings.inBedLovin);
+            Checkbox(list, "TKSFixesPrisonRiotCooldown", ref settings.prisonRiotCooldown);
+            if (settings.prisonRiotCooldown)
+            {
+                list.Label("TKSFixesPrisonRiotCooldownDays".Translate(settings.prisonRiotCooldownDays.ToString("0.#")),
+                    tooltip: "TKSFixesPrisonRiotCooldownDaysToolTip".Translate());
+                //half-day steps
+                settings.prisonRiotCooldownDays = Mathf.Round(list.Slider(settings.prisonRiotCooldownDays, 0.5f, 15f) * 2f) / 2f;
+            }
             list.GapLine();
 
             list.Label("TKSFixesGameplayHeader".Translate());
             Checkbox(list, "TKSFixesNoDrunkAnimals", ref settings.noDrunkAnimals);
             Checkbox(list, "TKSFixesRepairBooks", ref settings.repairBooks);
+            Checkbox(list, "TKSFixesSpreadOut", ref settings.spreadOutInCombat);
+            Checkbox(list, "TKSFixesPollutionGoodwill", ref settings.pollutionGoodwill);
+            if (settings.pollutionGoodwill)
+            {
+                list.Label("TKSFixesPollutionRadius".Translate(settings.pollutionGoodwillRadius), tooltip: "TKSFixesPollutionRadiusToolTip".Translate());
+                settings.pollutionGoodwillRadius = (int)list.Slider(settings.pollutionGoodwillRadius, 1f, 20f);
+            }
             Checkbox(list, "TKSFixesHerdsMoveOn", ref settings.herdsMoveOn);
             if (settings.herdsMoveOn)
             {
@@ -72,6 +91,7 @@ namespace TKS_Fixes
             Checkbox(list, "TKSFixesRememberGravshipLaunch", ref settings.rememberGravshipLaunch);
             Checkbox(list, "TKSFixesRestInOwnBed", ref settings.restInOwnBed);
             Checkbox(list, "TKSFixesGravshipHomeBeds", ref settings.gravshipHomeBeds);
+            Checkbox(list, "TKSFixesTrapKeepRearm", ref settings.trapKeepRearm);
 
             list.End();
             base.DoSettingsWindowContents(inRect);
@@ -98,8 +118,31 @@ namespace TKS_Fixes
         //More Faction Interaction: no faction events on gravship landing sites while there's a settlement map
         public bool mfiLandingSites = true;
 
+        //Animal Gear + Prosthetic No Missing Body Parts: colonists with prosthetics can't wear animal gear
+        public bool animalGearProsthetics = true;
+
+        //Hospitality: guests working outside their guest area no longer throw when hauling
+        public bool guestHaulArea = true;
+
+        //Prisoner Realism: colonists haul food out of prison work areas (not from rooms with a prisoner bed)
+        public bool prisonWorkFood = true;
+
+        //Intimacy: couples sharing a bed have vanilla's in-bed lovin' again
+        public bool inBedLovin = true;
+
+        //Prisoner Realism: after a riot on a map, no regular riot there for this many days (survival riots still happen)
+        public bool prisonRiotCooldown = true;
+        public float prisonRiotCooldownDays = 3f;
+
         //Mend & Recycle: "repair books" bill on the mending table (needs a restart to change)
         public bool repairBooks = true;
+
+        //hostile pawns of the same faction don't stack on one cell once they're near enemies, whatever their jobs
+        public bool spreadOutInCombat = true;
+
+        //pollution only costs goodwill with factions that have a settlement this close (world tiles) and don't thrive on it
+        public bool pollutionGoodwill = true;
+        public int pollutionGoodwillRadius = 6;
 
         //herds move on: animals of the same kind within this many cells of each other count as one herd (chained, so a
         //strung-out herd is still found)
@@ -123,6 +166,9 @@ namespace TKS_Fixes
         //colonists who leave on a gravship claim their old bed again when they're back on that map
         public bool gravshipHomeBeds = true;
 
+        //a trap rebuilt from its auto-rearm blueprint keeps auto-rearm, also outside the home area
+        public bool trapKeepRearm = true;
+
         public override void ExposeData()
         {
             Scribe_Values.Look(ref caravanRest, "caravanRest", true);
@@ -141,8 +187,18 @@ namespace TKS_Fixes
             Scribe_Values.Look(ref rememberGravshipLaunch, "rememberGravshipLaunch", true);
             Scribe_Values.Look(ref restInOwnBed, "restInOwnBed", true);
             Scribe_Values.Look(ref gravshipHomeBeds, "gravshipHomeBeds", true);
+            Scribe_Values.Look(ref trapKeepRearm, "trapKeepRearm", true);
             Scribe_Values.Look(ref repairBooks, "repairBooks", true);
             Scribe_Values.Look(ref mfiLandingSites, "mfiLandingSites", true);
+            Scribe_Values.Look(ref animalGearProsthetics, "animalGearProsthetics", true);
+            Scribe_Values.Look(ref guestHaulArea, "guestHaulArea", true);
+            Scribe_Values.Look(ref prisonWorkFood, "prisonWorkFood", true);
+            Scribe_Values.Look(ref inBedLovin, "inBedLovin", true);
+            Scribe_Values.Look(ref prisonRiotCooldown, "prisonRiotCooldown", true);
+            Scribe_Values.Look(ref prisonRiotCooldownDays, "prisonRiotCooldownDays", 3f);
+            Scribe_Values.Look(ref spreadOutInCombat, "spreadOutInCombat", true);
+            Scribe_Values.Look(ref pollutionGoodwill, "pollutionGoodwill", true);
+            Scribe_Values.Look(ref pollutionGoodwillRadius, "pollutionGoodwillRadius", 6);
             base.ExposeData();
         }
     }
