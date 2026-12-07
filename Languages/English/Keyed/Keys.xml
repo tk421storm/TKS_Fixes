@@ -12,6 +12,8 @@
 	<TKSFixesSkullHeadgearToolTip>Extracting a skull drops the hats, helmets and other gear worn only on the head next to the corpse, instead of deleting it.</TKSFixesSkullHeadgearToolTip>
 	<TKSFixesSiegeShells>Sieges: skip broken shells</TKSFixesSiegeShells>
 	<TKSFixesSiegeShellsToolTip>A mod shell that mortars accept but that has no projectile no longer breaks a siege as it sets up its mortars (an error in LordToil.Init, and the siege gets no shells). The siege picks from the other shells, and the log names the broken one once.</TKSFixesSiegeShellsToolTip>
+	<TKSFixesQueuedBedSlot>No sleeping slot errors from queued bed rest</TKSFixesQueuedBedSlot>
+	<TKSFixesQueuedBedSlotToolTip>A pawn lying in one bed with a queued order to lie down in another, full bed (Common Sense queues these: clean, then rest in the medbay) no longer logs "Could not find good sleeping slot position" over and over. The queued order still runs once the pawn gets up.</TKSFixesQueuedBedSlotToolTip>
 
 	<TKSFixesGiddyUpFollow>Giddy-Up: mounts follow their master</TKSFixesGiddyUpFollow>
 	<TKSFixesGiddyUpFollowToolTip>A mount with a rider reservation still follows its drafted master when it isn't being ridden.</TKSFixesGiddyUpFollowToolTip>
@@ -29,6 +31,10 @@
 	<TKSFixesPrisonWorkFoodToolTip>Food in a prison work area counts as the prisoners' when the room is part of the prison (a commons or a cell), so colonists won't haul it ("reserved for prisoners") and crops prisoners harvest there rot on the floor. Colonists haul food out of work areas again. If the work area shares a room with prisoner beds (no real doors between them), only food lying on the painted work area is hauled, and never prepared meals, so meals brought to the prisoners stay put.</TKSFixesPrisonWorkFoodToolTip>
 	<TKSFixesInBedLovin>Intimacy: lovin' in bed</TKSFixesInBedLovin>
 	<TKSFixesInBedLovinToolTip>Intimacy - Friends n' Lovers removes vanilla's lovin' between partners sharing a bed, so couples only have lovin' when they plan it while awake. Puts the vanilla in-bed lovin' back. Changes apply right away; only does anything with Intimacy loaded.</TKSFixesInBedLovinToolTip>
+	<TKSFixesHeldPrisonerMetal>Alpha Genes: no metal delivery to held prisoners</TKSFixesHeldPrisonerMetal>
+	<TKSFixesHeldPrisonerMetalToolTip>With Capture Expansion, a prisoner held in a restraint chair isn't on the map, and Alpha Genes' warden job that brings metal to metal-eating prisoners throws an error for every held prisoner each time a warden looks for work. Wardens skip held prisoners for metal, as they already do for meals: held prisoners are hand-fed instead. Only does anything with Alpha Genes loaded.</TKSFixesHeldPrisonerMetalToolTip>
+	<TKSFixesRimatomicsEntityRaids>Rimatomics: entity attacks aren't held back</TKSFixesRimatomicsEntityRaids>
+	<TKSFixesRimatomicsEntityRaidsToolTip>On 1.6, ATOM threat detection holds back Anomaly entity attacks (shamblers, gorehulks, devourers and others) and later sends them as a regular raid, which entities can't do: the attack never comes and the game throws a "no usable PawnGroupMakers" error, again on every retry. Raids from factions that can't send a regular raid are left alone and arrive as normal, without the early warning, and any already held back are dropped. Only does anything with Rimatomics' 1.6 version; its 1.7 version already handles this.</TKSFixesRimatomicsEntityRaidsToolTip>
 	<TKSFixesPrisonRiotCooldown>Prisoner Realism: rest between riots</TKSFixesPrisonRiotCooldown>
 	<TKSFixesPrisonRiotCooldownToolTip>Every prisoner rolls for a riot on their own, so with more than a few miserable prisoners riots come one after another, and the riot frequency setting can't space them out. After a riot on a map, no other riot starts there for a while. Riots over something that is killing the prisoners (starving, freezing) still happen. The rest starts over when a game is loaded.</TKSFixesPrisonRiotCooldownToolTip>
 	<TKSFixesPrisonRiotCooldownDays>Days between riots: {0}</TKSFixesPrisonRiotCooldownDays>
@@ -51,6 +57,9 @@
 	<TKSFixesQualityOfLifeHeader>Quality of life</TKSFixesQualityOfLifeHeader>
 	<TKSFixesRememberGravshipLaunch>Remember gravship launch settings</TKSFixesRememberGravshipLaunch>
 	<TKSFixesRememberGravshipLaunchToolTip>The launch window fills in each gravship's checkboxes, pilot, copilot and crew from its last launch. Pawns you left off the crew stay off; new colonists and animals board as usual. A remembered pilot or copilot who can't take the role now is replaced by the usual pick, and the colonist the window was opened for keeps their place.</TKSFixesRememberGravshipLaunchToolTip>
+	<TKSFixesLaunchCrewSkills>Crew skills on gravship launch</TKSFixesLaunchCrewSkills>
+	<TKSFixesLaunchCrewSkillsToolTip>The launch window shows the crew's best level and passion in each skill, like the "Team skills" box when starting a new game. Pilot, copilot and crew all count; hover a skill to see who has it. Needs Odyssey.</TKSFixesLaunchCrewSkillsToolTip>
+	<TKS_LaunchCrewSkills_Header>Crew skills</TKS_LaunchCrewSkills_Header>
 	<TKSFixesRestInOwnBed>Rest until healed in own bed</TKSFixesRestInOwnBed>
 	<TKSFixesRestInOwnBedToolTip>Right-clicking a colonist's own bed offers "Rest until healed", the same order medical beds have.</TKSFixesRestInOwnBedToolTip>
 	<TKSFixesRepairBooks>Mend &amp; Recycle: repair books</TKSFixesRepairBooks>
@@ -65,4 +74,11 @@
 	<TKSFixesGravshipHomeBedsToolTip>Colonists who leave on a gravship claim their old bed again when they come back to that map, if nobody else has taken it.</TKSFixesGravshipHomeBedsToolTip>
 	<TKSFixesTrapKeepRearm>Rebuilt traps keep auto-rearm</TKSFixesTrapKeepRearm>
 	<TKSFixesTrapKeepRearmToolTip>A trap with auto-rearm on is rebuilt after it goes off, but the new trap only gets auto-rearm inside the home area, so elsewhere it's rebuilt just once. The new trap now keeps auto-rearm wherever it is, so it's rebuilt every time.</TKSFixesTrapKeepRearmToolTip>
+	<TKSFixesStripAfterDeath>Strip orders survive death</TKSFixesStripAfterDeath>
+	<TKSFixesStripAfterDeathToolTip>A pawn marked for stripping who dies (a downed raider bleeding out, an execution) loses the order, and outside the home area the corpse is forbidden too. The order now moves to the corpse, and the corpse isn't forbidden, so it still gets stripped.</TKSFixesStripAfterDeathToolTip>
+	<TKSFixesNuzzleNaming>Nuzzled animals get named</TKSFixesNuzzleNaming>
+	<TKSFixesNuzzleNamingToolTip>Vanilla only names a colony animal when it bonds with someone, and animals that can't be trained to guard, like cats and rabbits, never bond, so they stay "Cat 1", "Cat 2". When one of them nuzzles a colonist, the colonist may name it. Only animals with no name or a numbered one; names you gave are kept.</TKSFixesNuzzleNamingToolTip>
+	<TKSFixesNuzzleNamingChance>Chance per nuzzle: {0}%</TKSFixesNuzzleNamingChance>
+	<TKSFixesNuzzleNamingChanceToolTip>The chance that a nuzzle from an unnamed animal gets it a name.</TKSFixesNuzzleNamingChanceToolTip>
+	<TKSFixesNuzzleNamed>{0} has named {1} "{2}".</TKSFixesNuzzleNamed>
 </LanguageData>

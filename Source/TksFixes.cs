@@ -43,6 +43,7 @@ namespace TKS_Fixes
             Checkbox(list, "TKSFixesReleaseDestroyed", ref settings.releaseDestroyedThing);
             Checkbox(list, "TKSFixesSkullHeadgear", ref settings.dropSkullHeadgear);
             Checkbox(list, "TKSFixesSiegeShells", ref settings.siegeShells);
+            Checkbox(list, "TKSFixesQueuedBedSlot", ref settings.queuedBedSlot);
             list.GapLine();
 
             list.Label("TKSFixesModsHeader".Translate());
@@ -54,6 +55,8 @@ namespace TKS_Fixes
             Checkbox(list, "TKSFixesGuestHaulArea", ref settings.guestHaulArea);
             Checkbox(list, "TKSFixesPrisonWorkFood", ref settings.prisonWorkFood);
             Checkbox(list, "TKSFixesInBedLovin", ref settings.inBedLovin);
+            Checkbox(list, "TKSFixesHeldPrisonerMetal", ref settings.heldPrisonerMetal);
+            Checkbox(list, "TKSFixesRimatomicsEntityRaids", ref settings.rimatomicsEntityRaids);
             Checkbox(list, "TKSFixesPrisonRiotCooldown", ref settings.prisonRiotCooldown);
             if (settings.prisonRiotCooldown)
             {
@@ -89,9 +92,17 @@ namespace TKS_Fixes
 
             list.Label("TKSFixesQualityOfLifeHeader".Translate());
             Checkbox(list, "TKSFixesRememberGravshipLaunch", ref settings.rememberGravshipLaunch);
+            Checkbox(list, "TKSFixesLaunchCrewSkills", ref settings.launchCrewSkills);
             Checkbox(list, "TKSFixesRestInOwnBed", ref settings.restInOwnBed);
             Checkbox(list, "TKSFixesGravshipHomeBeds", ref settings.gravshipHomeBeds);
             Checkbox(list, "TKSFixesTrapKeepRearm", ref settings.trapKeepRearm);
+            Checkbox(list, "TKSFixesStripAfterDeath", ref settings.stripAfterDeath);
+            Checkbox(list, "TKSFixesNuzzleNaming", ref settings.nuzzleNaming);
+            if (settings.nuzzleNaming)
+            {
+                list.Label("TKSFixesNuzzleNamingChance".Translate(settings.nuzzleNamingChance.ToString("0")), tooltip: "TKSFixesNuzzleNamingChanceToolTip".Translate());
+                settings.nuzzleNamingChance = Mathf.Round(list.Slider(settings.nuzzleNamingChance, 0f, 100f) / 5f) * 5f;
+            }
 
             list.End();
             base.DoSettingsWindowContents(inRect);
@@ -109,6 +120,9 @@ namespace TKS_Fixes
         public bool releaseDestroyedThing = true;
         public bool dropSkullHeadgear = true;
         public bool siegeShells = true;
+
+        //no "Could not find good sleeping slot" error for a queued lay down job on a full bed, checked while lying elsewhere
+        public bool queuedBedSlot = true;
         public bool giddyUpFollowMaster = true;
         public bool concreteBridgeWater = true;
         public bool removeConcreteBridge = true;
@@ -133,6 +147,12 @@ namespace TKS_Fixes
         //Prisoner Realism: after a riot on a map, no regular riot there for this many days (survival riots still happen)
         public bool prisonRiotCooldown = true;
         public float prisonRiotCooldownDays = 3f;
+
+        //Alpha Genes + Capture Expansion: no "deliver metal" errors for prisoners held in a restraint chair
+        public bool heldPrisonerMetal = true;
+
+        //Rimatomics (1.6): threat detection doesn't hold back raids whose faction can't send a regular raid (Anomaly entity attacks)
+        public bool rimatomicsEntityRaids = true;
 
         //Mend & Recycle: "repair books" bill on the mending table (needs a restart to change)
         public bool repairBooks = true;
@@ -160,6 +180,9 @@ namespace TKS_Fixes
         //gravship launch window: pre-fill each ship's checkboxes, pilot, copilot and crew from its last launch
         public bool rememberGravshipLaunch = true;
 
+        //gravship launch window: the crew's best skills under the quality box (Source/LaunchCrewSkills, kept separable)
+        public bool launchCrewSkills = true;
+
         //"rest until healed" on the colonist's own bed, not just medical beds
         public bool restInOwnBed = true;
 
@@ -169,12 +192,20 @@ namespace TKS_Fixes
         //a trap rebuilt from its auto-rearm blueprint keeps auto-rearm, also outside the home area
         public bool trapKeepRearm = true;
 
+        //a pawn with a strip order keeps it when it dies: the order moves to the corpse, which isn't forbidden
+        public bool stripAfterDeath = true;
+
+        //an animal that can't bond (below Intermediate trainability) may get named by the colonist it nuzzles, this % of the time
+        public bool nuzzleNaming = true;
+        public float nuzzleNamingChance = 25f;
+
         public override void ExposeData()
         {
             Scribe_Values.Look(ref caravanRest, "caravanRest", true);
             Scribe_Values.Look(ref releaseDestroyedThing, "releaseDestroyedThing", true);
             Scribe_Values.Look(ref dropSkullHeadgear, "dropSkullHeadgear", true);
             Scribe_Values.Look(ref siegeShells, "siegeShells", true);
+            Scribe_Values.Look(ref queuedBedSlot, "queuedBedSlot", true);
             Scribe_Values.Look(ref giddyUpFollowMaster, "giddyUpFollowMaster", true);
             Scribe_Values.Look(ref concreteBridgeWater, "concreteBridgeWater", true);
             Scribe_Values.Look(ref removeConcreteBridge, "removeConcreteBridge", true);
@@ -185,9 +216,13 @@ namespace TKS_Fixes
             Scribe_Values.Look(ref onlyWhenEcosystemFull, "onlyWhenEcosystemFull", false);
             Scribe_Values.Look(ref showHerdMessage, "showHerdMessage", true);
             Scribe_Values.Look(ref rememberGravshipLaunch, "rememberGravshipLaunch", true);
+            Scribe_Values.Look(ref launchCrewSkills, "launchCrewSkills", true);
             Scribe_Values.Look(ref restInOwnBed, "restInOwnBed", true);
             Scribe_Values.Look(ref gravshipHomeBeds, "gravshipHomeBeds", true);
             Scribe_Values.Look(ref trapKeepRearm, "trapKeepRearm", true);
+            Scribe_Values.Look(ref stripAfterDeath, "stripAfterDeath", true);
+            Scribe_Values.Look(ref nuzzleNaming, "nuzzleNaming", true);
+            Scribe_Values.Look(ref nuzzleNamingChance, "nuzzleNamingChance", 25f);
             Scribe_Values.Look(ref repairBooks, "repairBooks", true);
             Scribe_Values.Look(ref mfiLandingSites, "mfiLandingSites", true);
             Scribe_Values.Look(ref animalGearProsthetics, "animalGearProsthetics", true);
@@ -196,6 +231,8 @@ namespace TKS_Fixes
             Scribe_Values.Look(ref inBedLovin, "inBedLovin", true);
             Scribe_Values.Look(ref prisonRiotCooldown, "prisonRiotCooldown", true);
             Scribe_Values.Look(ref prisonRiotCooldownDays, "prisonRiotCooldownDays", 3f);
+            Scribe_Values.Look(ref heldPrisonerMetal, "heldPrisonerMetal", true);
+            Scribe_Values.Look(ref rimatomicsEntityRaids, "rimatomicsEntityRaids", true);
             Scribe_Values.Look(ref spreadOutInCombat, "spreadOutInCombat", true);
             Scribe_Values.Look(ref pollutionGoodwill, "pollutionGoodwill", true);
             Scribe_Values.Look(ref pollutionGoodwillRadius, "pollutionGoodwillRadius", 6);
